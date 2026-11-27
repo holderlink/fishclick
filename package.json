@@ -17,7 +17,8 @@
     "icon.svg",
     "vendor/fishclick.py",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "market"
   ],
   "dsh": {
     "bundle": {
