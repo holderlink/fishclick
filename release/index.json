@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "title": "FishClick",
+  "description": {
+    "en": "Window-relative screenshots and clicks for Windows agents.",
+    "zh": "给 Windows agent 用的窗口坐标校准、截图与点击工具。"
+  },
+  "plugins": [
+    {
+      "name": "@local/fishclick",
+      "title": {
+        "en": "FishClick window clicks",
+        "zh": "FishClick 窗口点击"
+      },
+      "description": {
+        "en": "Capture a window's client area and click the same pixel coordinates, avoiding DPI and window-offset misses.",
+        "zh": "按窗口客户区截图，并用同一套像素坐标点击；解决 DPI 缩放和窗口偏移导致的点偏。"
+      },
+      "icon": "../icon.svg",
+      "author": "蓝色大肥鱼",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1795771286,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

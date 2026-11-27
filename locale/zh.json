@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FishClick 窗口点击",
+    "description": "按窗口客户区截图，并用同一套像素坐标点击；解决 DPI 缩放和窗口偏移导致的点偏。",
+    "detail": "docs/DETAIL.md"
+  }
+}

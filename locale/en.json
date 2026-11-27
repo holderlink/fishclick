@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FishClick window clicks",
+    "description": "Capture a window's client area and click the same pixel coordinates, avoiding DPI and window-offset misses.",
+    "detail": "docs/DETAIL.md"
+  }
+}

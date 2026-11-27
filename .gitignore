@@ -1,0 +1,5 @@
+﻿__pycache__/
+*.py[cod]
+demo-shot.png
+node_modules/
+.venv/
