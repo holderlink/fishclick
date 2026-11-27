@@ -118,8 +118,16 @@ def client_to_screen(origin: tuple[int, int], rel: tuple[int, int]) -> tuple[int
 
 
 def norm_to_rel(norm: tuple[float, float], size: tuple[int, int]) -> tuple[int, int]:
-    """Convert normalized 0..1 coordinates to client-relative pixels."""
-    return (round(float(norm[0]) * int(size[0])), round(float(norm[1]) * int(size[1])))
+    """Convert normalized 0..1 coordinates to client-relative pixels.
+
+    The last valid pixel is size - 1; 1.0 must not point one pixel outside the
+    client area.
+    """
+    w = max(int(size[0]) - 1, 0)
+    h = max(int(size[1]) - 1, 0)
+    x = min(max(round(float(norm[0]) * int(size[0])), 0), w)
+    y = min(max(round(float(norm[1]) * int(size[1])), 0), h)
+    return (x, y)
 
 
 def _get_window(hwnd: int, title: str) -> Optional[Window]:
@@ -283,6 +291,9 @@ def cmd_list(args) -> None:
 
 def cmd_info(args) -> None:
     win = pick_window(args.title, args.exact, getattr(args, "hwnd", None))
+    if user32.IsIconic(win.hwnd):
+        print("窗口当前是最小化的，几何信息不可靠；先恢复窗口再跑 info。", file=sys.stderr)
+        sys.exit(2)
     data = asdict(win)
     data["dpi_scale"] = win.dpi_scale
     data["formula"] = "screen = (origin_x + rel_x, origin_y + rel_y)"
@@ -302,6 +313,9 @@ def cmd_info(args) -> None:
 
 def cmd_shot(args) -> None:
     win = pick_window(args.title, args.exact, getattr(args, "hwnd", None))
+    if user32.IsIconic(win.hwnd):
+        print("窗口当前是最小化的，截不到画面；先恢复窗口再跑 shot。", file=sys.stderr)
+        sys.exit(2)
     path = take_shot(win, args.out, grid=args.grid)
     print(f"saved       : {path}")
     print(f"client      : {win.client[0]}x{win.client[1]}")
@@ -313,6 +327,14 @@ def cmd_click(args) -> None:
     win = pick_window(args.title, args.exact, getattr(args, "hwnd", None))
     if not args.no_activate:
         activate(win, delay=args.delay)
+        # Restoring a minimized window changes its origin and size; read the
+        # geometry again after activation or the click lands at -32000.
+        refreshed = _get_window(win.hwnd, win.title)
+        if refreshed is not None:
+            win = refreshed
+    if user32.IsIconic(win.hwnd):
+        print("窗口仍是最小化的；去掉 --no-activate 让工具先恢复窗口，或手动恢复后再点。", file=sys.stderr)
+        sys.exit(2)
     if args.uia:
         uia_click(win.hwnd, args.uia)
         print(f"uia click   : {args.uia!r}")

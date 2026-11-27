@@ -1,4 +1,4 @@
-# FishClick for DSH
+﻿# FishClick for DSH
 
 DSH Host plugin that exposes two tools:
 
@@ -30,3 +30,7 @@ See `docs/DETAIL.md` for the full guide and limitations.
 ## License
 
 MIT.
+
+## 安全边界
+
+FishClick 能截屏并点击任意窗口，等同你的鼠标键盘。只在信任的 agent 会话里装；不要把不可信的网页/评论内容直接交给 `fishclick_click`。
