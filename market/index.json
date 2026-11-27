@@ -20,12 +20,12 @@
       "author": "蓝色大肥鱼",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1795772062,
+          "version": "0.1.1",
+          "publishTimestamp": 1795782869,
           "source": {
             "type": "git",
             "url": "https://github.com/holderlink/fishclick",
-            "commit": "85b02f7a58493db2eac063d84a12e99e0a9321f4"
+            "commit": "6af76c083fdc6becf66d72ed2d47aadd2decdfdb"
           },
           "engines": {
             "dsh": ">=0.2.0"
